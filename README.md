@@ -34,6 +34,7 @@ A permanent column of favicon icons sits on the right edge of the sidebar.
 |---|---|
 | Right-click any page → **Add to Sidebar** | Adds that site's icon to the bar |
 | Click **+** at the bottom of the bar | Adds the page currently loaded inside the sidebar |
+| Hover an icon | Shows its title beside the icon |
 | Click an icon | Switches the sidebar to that site |
 | Hover an icon (when running) → **×** | Force-closes that site's frame (stops audio/video) |
 | Right-click an icon | Context menu: open in new tab or remove |

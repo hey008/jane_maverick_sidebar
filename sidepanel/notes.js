@@ -1,7 +1,7 @@
 'use strict';
 
 // ── Notes editor ───────────────────────────────────────
-// Loaded after sidepanel.js and shares its globals (btnSettings, closeManagePanel).
+// Loaded after sidepanel.js and shares its globals (btnNotes, sitesList, closeManagePanel, …).
 // Each note has its own storage key, so panels in different windows can edit
 // different notes without overwriting each other:
 //

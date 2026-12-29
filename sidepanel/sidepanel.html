@@ -74,11 +74,11 @@
     <nav class="sites-bar" id="sites-bar" aria-label="Pinned sites">
       <div class="sites-list" id="sites-list">
         <span class="sites-empty" id="sites-empty" title="Right-click any page → Add to Sidebar"></span>
-        <button id="btn-notes" class="icon-btn notes-item" title="Notes" aria-label="Notes" disabled>
+        <button id="btn-notes" class="icon-btn notes-item" data-tooltip="Notes" aria-label="Notes" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
         </button>
       </div>
-      <button class="icon-btn sites-add-btn" id="btn-add-site" title="Add current page to sidebar" aria-label="Add current page">
+      <button class="icon-btn sites-add-btn" id="btn-add-site" data-tooltip="Add current page to sidebar" aria-label="Add current page">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
       </button>
     </nav>
@@ -98,6 +98,9 @@
       </div>
     </div>
   </main>
+
+  <!-- Hover label for the sites bar -->
+  <div id="site-tooltip" class="site-tooltip" aria-hidden="true" hidden></div>
 
   <!-- Context menu for right-clicking a site icon -->
   <div id="site-ctx-menu" class="site-ctx-menu" role="menu">

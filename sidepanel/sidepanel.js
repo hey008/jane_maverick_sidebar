@@ -245,7 +245,8 @@ function hostColor(hostname) {
 function buildSiteItem(site, idx) {
   const item = document.createElement('div');
   item.className = 'site-item';
-  item.title = site.title;
+  item.dataset.tooltip = site.title;
+  item.setAttribute('aria-label', site.title);
   item.dataset.hostname = site.hostname;
   item.dataset.url      = site.url;
   item.dataset.idx      = String(idx);
@@ -273,7 +274,7 @@ function buildSiteItem(site, idx) {
   const closeBtn = document.createElement('button');
   closeBtn.className = 'site-close-btn';
   closeBtn.innerHTML = '&times;';
-  closeBtn.title = 'Force close tab';
+  closeBtn.dataset.tooltip = 'Force close tab';
   closeBtn.setAttribute('aria-label', `Force close ${site.title}`);
   closeBtn.addEventListener('click', (e) => { e.stopPropagation(); forceCloseSlot(site.hostname); });
 
@@ -692,6 +693,27 @@ btnAddSeparator.addEventListener('click', async () => {
   renderSitesBar();
   renderManagePanel();
 });
+
+// ── Sites bar hover label ──────────────────────────────
+// One shared element, positioned from JS because the scrolling list clips
+// anything drawn outside it. Any [data-tooltip] in the bar gets a label.
+const sitesBar    = document.getElementById('sites-bar');
+const siteTooltip = document.getElementById('site-tooltip');
+
+function hideTooltip() { siteTooltip.hidden = true; }
+
+sitesBar.addEventListener('mouseover', (e) => {
+  const target = e.target.closest('[data-tooltip]');
+  if (!target) { hideTooltip(); return; }
+  const { top, height } = target.getBoundingClientRect();
+  siteTooltip.textContent = target.dataset.tooltip;
+  siteTooltip.style.top   = `${top + height / 2}px`;
+  siteTooltip.style.right = `${window.innerWidth - sitesBar.getBoundingClientRect().left + 6}px`;
+  siteTooltip.hidden = false;
+});
+sitesBar.addEventListener('mouseleave', hideTooltip);
+sitesBar.addEventListener('pointerdown', hideTooltip);
+sitesList.addEventListener('scroll', hideTooltip);
 
 // ── Context menu ───────────────────────────────────────
 const ctxMenu     = document.getElementById('site-ctx-menu');
