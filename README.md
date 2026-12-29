@@ -56,7 +56,7 @@ Click the **⚙ gear icon** in the toolbar to open the Manage Sites panel:
 | **Default Sites** section | Always shown; cannot be reordered or removed |
 | Eye icon on the default site and Notes rows | Shows or hides that item in the pinned bar (preference persists) |
 | Lock icon on default site row | Indicates the site cannot be removed |
-| User-added sites | Edit URL (pencil), remove (trash), or drag to reorder via the ⠿ handle |
+| User-added sites | Edit title and URL (pencil), remove (trash), or drag to reorder via the ⠿ handle |
 | **+ Add Separator** | Inserts a draggable separator between groups |
 | **Reset to default sites** | Restores the curated 14-site preset (WhatsApp · Messenger / YouTube · YouTube Music / Facebook · Instagram · TikTok · X · LinkedIn / Reddit · Blognone) |
 

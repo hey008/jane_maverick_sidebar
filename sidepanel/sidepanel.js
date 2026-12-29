@@ -588,7 +588,7 @@ function buildManageRow(site, arrayIdx) {
   } else {
     const editBtn = document.createElement('button');
     editBtn.className = 'manage-item-edit';
-    editBtn.title = 'Edit URL';
+    editBtn.title = 'Edit title and URL';
     editBtn.setAttribute('aria-label', `Edit ${site.title}`);
     editBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
     editBtn.addEventListener('click', () => enterEditMode(row, site));
@@ -614,10 +614,21 @@ function enterEditMode(row, site) {
   row.innerHTML = '';
   row.classList.add('manage-item--editing');
 
-  const input = document.createElement('input');
-  input.type = 'text';
-  input.className = 'manage-edit-input';
-  input.value = site.url;
+  const makeInput = (label, value) => {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'manage-edit-input';
+    input.placeholder = label;
+    input.setAttribute('aria-label', label);
+    input.value = value;
+    return input;
+  };
+  const titleInput = makeInput('Title', site.title);
+  const urlField   = makeInput('URL', site.url);
+
+  const fields = document.createElement('div');
+  fields.className = 'manage-edit-fields';
+  fields.append(titleInput, urlField);
 
   const saveBtn = document.createElement('button');
   saveBtn.className = 'manage-edit-save';
@@ -629,22 +640,23 @@ function enterEditMode(row, site) {
   cancelBtn.title = 'Cancel';
   cancelBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
 
-  const doSave = () => saveEditedSite(site.idx, input.value.trim());
+  const doSave = () => saveEditedSite(site.idx, titleInput.value.trim(), urlField.value.trim());
   const doCancel = () => renderManagePanel();
 
   saveBtn.addEventListener('click', doSave);
   cancelBtn.addEventListener('click', doCancel);
-  input.addEventListener('keydown', (e) => {
+  fields.addEventListener('keydown', (e) => {
+    if (e.isComposing) return; // Enter is confirming IME text, not saving
     if (e.key === 'Enter')  { e.preventDefault(); doSave(); }
     if (e.key === 'Escape') { e.preventDefault(); doCancel(); }
   });
 
-  row.append(input, saveBtn, cancelBtn);
-  input.focus();
-  input.select();
+  row.append(fields, saveBtn, cancelBtn);
+  titleInput.focus();
+  titleInput.select();
 }
 
-async function saveEditedSite(idx, rawUrl) {
+async function saveEditedSite(idx, title, rawUrl) {
   if (!rawUrl) return;
   const normalized = normalizeUrl(rawUrl);
   if (!normalized) return;
@@ -659,6 +671,7 @@ async function saveEditedSite(idx, rawUrl) {
   const site = quickSites[idx];
   if (!site || site.type === 'separator') return;
 
+  site.title    = title || hostname;
   site.url      = normalized;
   site.hostname = hostname;
   site.favicon  = faviconUrl(hostname);
