@@ -54,7 +54,7 @@ Click the **⚙ gear icon** in the toolbar to open the Manage Sites panel:
 | Element | Behaviour |
 |---|---|
 | **Default Sites** section | Always shown; cannot be reordered or removed |
-| Eye icon on the default site and Notes rows | Shows or hides that item in the pinned bar (preference persists) |
+| Eye icon on the Notes row | Shows or hides Notes in the pinned bar (preference persists) |
 | Lock icon on default site row | Indicates the site cannot be removed |
 | User-added sites | Edit title and URL (pencil), remove (trash), or drag to reorder via the ⠿ handle |
 | **+ Add Separator** | Inserts a draggable separator between groups |

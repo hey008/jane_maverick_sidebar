@@ -86,11 +86,9 @@ const RESET_QUICK_SITES = [
 
   const stored = await chrome.storage.local.get({
     [tabUrlKey(currentTabId)]: 'https://welovephuket.com',
-    showDefaultInBar: true,
     showNotesInBar: true
   });
-  _showDefaultInBar = stored.showDefaultInBar;
-  _showNotesInBar   = stored.showNotesInBar;
+  _showNotesInBar = stored.showNotesInBar;
 
   await renderSitesBar();
   switchToSlot('main', stored[tabUrlKey(currentTabId)]);
@@ -305,12 +303,10 @@ async function renderSitesBar() {
   // Clear all children except the empty hint
   [...sitesList.children].forEach(el => { if (el !== sitesEmpty) el.remove(); });
 
-  if (_showDefaultInBar) {
-    DEFAULT_SITES.forEach(site => sitesList.appendChild(buildSiteItem(site, -1)));
-  }
+  DEFAULT_SITES.forEach(site => sitesList.appendChild(buildSiteItem(site, -1)));
   // Re-attach the same button element so the listeners from notes.js survive
   if (_showNotesInBar) sitesList.appendChild(btnNotes);
-  if (_showDefaultInBar || _showNotesInBar) sitesList.appendChild(makeSeparatorEl());
+  sitesList.appendChild(makeSeparatorEl());
 
   const userSites = quickSites.filter(s => s.type !== 'separator');
   sitesEmpty.style.display = userSites.length === 0 ? '' : 'none';
@@ -370,7 +366,6 @@ async function removeSite(idx, hostname) {
 // Drag-and-drop state — managed by container-level delegation
 let _dragSrcIdx       = null;
 let _dragOverEl       = null;
-let _showDefaultInBar = true;
 let _showNotesInBar   = true;
 
 function _clearDragOver() {
@@ -580,11 +575,7 @@ function buildManageRow(site, arrayIdx) {
   title.textContent = site.title;
 
   if (site.isDefault) {
-    const visBtn = _makeVisibilityBtn(_showDefaultInBar, () => {
-      _showDefaultInBar = !_showDefaultInBar;
-      return chrome.storage.local.set({ showDefaultInBar: _showDefaultInBar });
-    });
-    row.append(img, letter, title, visBtn, _makeLock());
+    row.append(img, letter, title, _makeLock());
   } else {
     const editBtn = document.createElement('button');
     editBtn.className = 'manage-item-edit';
