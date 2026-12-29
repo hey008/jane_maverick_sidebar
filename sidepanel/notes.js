@@ -13,7 +13,6 @@
   const CONFIRM_MS    = 3000;
   const PANEL_ID      = crypto.randomUUID(); // tells our own writes from other panels'
 
-  const btnNotes    = document.getElementById('btn-notes');
   const panel       = document.getElementById('notes-panel');
   const select      = document.getElementById('notes-select');
   const textarea    = document.getElementById('notes-text');

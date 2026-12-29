@@ -53,14 +53,14 @@ Click the **⚙ gear icon** in the toolbar to open the Manage Sites panel:
 | Element | Behaviour |
 |---|---|
 | **Default Sites** section | Always shown; cannot be reordered or removed |
-| Eye icon on default site row | Toggles the default site's visibility in the pinned bar (preference persists) |
+| Eye icon on the default site and Notes rows | Shows or hides that item in the pinned bar (preference persists) |
 | Lock icon on default site row | Indicates the site cannot be removed |
 | User-added sites | Edit URL (pencil), remove (trash), or drag to reorder via the ⠿ handle |
 | **+ Add Separator** | Inserts a draggable separator between groups |
 | **Reset to default sites** | Restores the curated 14-site preset (WhatsApp · Messenger / YouTube · YouTube Music / Facebook · Instagram · TikTok · X · LinkedIn / Reddit · Blognone) |
 
 ### Notes
-Click the **notes icon** in the toolbar to open a plain-text editor in place of the website. The pinned icons stay visible, and clicking one returns to that site. Audio and video keep playing behind the editor.
+Click the **notes icon** below We Love Phuket in the pinned bar to open a plain-text editor in place of the website; click it again to close it. The pinned icons stay visible, and clicking one returns to that site. Audio and video keep playing behind the editor.
 
 - Notes save automatically as you type and are stored locally in the extension; removing the extension deletes them
 - Switch between notes with the dropdown; the first line of a note is its title

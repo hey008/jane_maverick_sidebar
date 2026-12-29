@@ -209,6 +209,14 @@ body {
   border-radius: 0 2px 2px 0;
 }
 
+/* Notes button — sits with the site icons */
+.notes-item { width: 34px; height: 34px; border-radius: 6px; }
+.notes-item svg { width: 20px; height: 20px; }
+
+/* While notes are open, only the notes icon looks active */
+.sites-list:has(.notes-item.active) .site-item.active { background: none; }
+.sites-list:has(.notes-item.active) .site-item.active::after { display: none; }
+
 /* Favicon image */
 .site-favicon {
   width: 18px;
@@ -396,6 +404,13 @@ body {
   height: 20px;
   border-radius: 4px;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+.manage-item-notes-icon {
+  width: 20px;
+  height: 20px;
+  fill: var(--text);
   flex-shrink: 0;
 }
 
