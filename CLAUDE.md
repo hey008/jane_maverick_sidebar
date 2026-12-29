@@ -43,10 +43,11 @@ A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websi
 
 ### Header rewriting
 
-`background.js` registers dynamic `declarativeNetRequest` rules in `onInstalled`, so rule changes need an extension reload.
+`applyEmbeddingRules()` in `sidepanel.js` registers `declarativeNetRequest` session rules before the first iframe loads. They remove `X-Frame-Options`/`Content-Security-Policy` and override `Sec-Fetch-*`.
 
-- The rule that removes `X-Frame-Options` and `Content-Security-Policy` has no initiator condition: it applies to all main-frame and sub-frame loads in the browser, not just the sidebar.
-- The rule that overrides `Sec-Fetch-*` request headers is limited to requests initiated by the extension.
+- `tabIds: [TAB_ID_NONE]` limits them to requests outside browser tabs. Keep it: without it, every website the user visits loses these protections. Only session rules support `tabIds`.
+- Don't use `initiatorDomains` to scope the header-removal rule. Links clicked inside a framed site are initiated by that site, so they would be blocked.
+- Versions before 1.3.0 left browser-wide dynamic rules (IDs 1 and 3). Both `background.js` and `applyEmbeddingRules()` delete them, because `onInstalled` cleanup alone didn't remove them in an upgrade test.
 
 ### Duplicated values to keep in sync
 
@@ -60,5 +61,4 @@ In the Manage Sites drop handler, read `_dragSrcIdx` before any `await`: `dragen
 ## README discrepancies
 
 - The README says switching browser tabs restores that tab's URL. The panel only reads the active tab ID once, in `init()`, and has no `tabs.onActivated` listener.
-- The README changelog is at v1.2.0, but `manifest.json` still says `1.0.0`.
 - The README describes the reset preset as 14 sites including X. `RESET_QUICK_SITES` has 11 sites and 3 separators, with Google Translate and no X.

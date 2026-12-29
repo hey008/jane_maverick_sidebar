@@ -72,6 +72,7 @@ Thin visual dividers group related icons in the pinned bar. Add, remove, or drag
 
 ### Embedding Any Website
 - Automatically removes `X-Frame-Options` and `Content-Security-Policy` response headers so sites that normally block embedding load correctly
+- Applies only to the side panel; pages in normal browser tabs keep their security headers
 - Overrides `Sec-Fetch-*` request headers (Dest, Mode, Site, User) so servers like Google do not detect the iframe context and return 403
 
 ### Favicon Reliability
@@ -86,7 +87,7 @@ Favicons are fetched via Google's `faviconV2` API (which pulls directly from eac
 | `sidePanel` | Open and control the browser side panel |
 | `storage` | Persist last URL per tab, the quick-sites list, and notes |
 | `tabs` | Read active tab ID for per-tab URL state; open links in new tabs |
-| `declarativeNetRequest` + `declarativeNetRequestWithHostAccess` | Remove `X-Frame-Options` / `CSP` response headers; override `Sec-Fetch-*` request headers |
+| `declarativeNetRequest` + `declarativeNetRequestWithHostAccess` | Remove `X-Frame-Options` / `CSP` response headers; override `Sec-Fetch-*` request headers (side panel only) |
 | `contextMenus` | Add the "Add to Sidebar" right-click menu item |
 | `host_permissions: <all_urls>` | Load any website inside the sidebar iframe |
 
@@ -97,11 +98,11 @@ Favicons are fetched via Google's `faviconV2` API (which pulls directly from eac
 ```
 sidebar/
 ├── manifest.json               # Extension manifest (MV3)
-├── background.js               # Service worker — panel behavior, context menu, header-stripping rules
+├── background.js               # Service worker — panel behavior, context menu
 ├── sidepanel/
 │   ├── sidepanel.html          # Sidebar UI markup
 │   ├── sidepanel.css           # Styles (light + dark mode via prefers-color-scheme)
-│   ├── sidepanel.js            # Navigation, frame pool, quick-sites, manage panel logic
+│   ├── sidepanel.js            # Navigation, frame pool, embedding rules, quick-sites, manage panel logic
 │   └── notes.js                # Plain-text notes editor
 ├── icons/
 │   ├── icon16.png
@@ -116,6 +117,14 @@ sidebar/
 ---
 
 ## Changelog
+
+### v1.3.0 — 2026-12-29
+
+- **Security fix** — header rules now apply only to the side panel; earlier versions removed `X-Frame-Options` and `Content-Security-Policy` from every page in the browser
+- **Notes** — plain-text notes editor, opened from the pinned bar, with autosave and `.txt` download
+- **Hover labels** — hovering an icon in the pinned bar shows its title
+- **Rename sites** — the pencil button in Manage Sites now edits the title as well as the URL
+- **We Love Phuket** is always shown in the pinned bar; its visibility toggle was removed
 
 ### v1.2.0 — 2026-06-08
 

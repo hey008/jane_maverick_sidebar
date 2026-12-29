@@ -79,8 +79,64 @@ const RESET_QUICK_SITES = [
   { url: 'https://www.blognone.com',      hostname: 'www.blognone.com',  title: 'Blognone',      favicon: faviconUrl('www.blognone.com') },
 ];
 
+// ── Embedding rules ────────────────────────────────────
+// Session rules, because only those support tabIds. TAB_ID_NONE matches requests
+// from outside browser tabs, which covers the side panel (including links clicked
+// inside a framed site) and leaves normal browsing untouched.
+const RULE_XFRAME   = 1;
+const RULE_SECFETCH = 3;
+
+async function applyEmbeddingRules() {
+  // Versions before 1.3.0 saved these as dynamic rules covering every tab. The
+  // cleanup in background.js can miss an update, so repeat it here.
+  await chrome.declarativeNetRequest.updateDynamicRules({
+    removeRuleIds: [RULE_XFRAME, RULE_SECFETCH]
+  });
+
+  const condition = {
+    tabIds: [chrome.tabs.TAB_ID_NONE],
+    resourceTypes: ['sub_frame']
+  };
+  return chrome.declarativeNetRequest.updateSessionRules({
+    removeRuleIds: [RULE_XFRAME, RULE_SECFETCH],
+    addRules: [
+      // Let sites that forbid framing load in the panel
+      {
+        id: RULE_XFRAME,
+        priority: 1,
+        action: {
+          type: 'modifyHeaders',
+          responseHeaders: [
+            { header: 'X-Frame-Options', operation: 'remove' },
+            { header: 'Content-Security-Policy', operation: 'remove' }
+          ]
+        },
+        condition
+      },
+      // Some servers (e.g. Google) return 403 when these headers reveal an iframe
+      {
+        id: RULE_SECFETCH,
+        priority: 1,
+        action: {
+          type: 'modifyHeaders',
+          requestHeaders: [
+            { header: 'Sec-Fetch-Dest', operation: 'set', value: 'document' },
+            { header: 'Sec-Fetch-Mode', operation: 'set', value: 'navigate' },
+            { header: 'Sec-Fetch-Site', operation: 'set', value: 'none' },
+            { header: 'Sec-Fetch-User', operation: 'set', value: '?1' }
+          ]
+        },
+        condition: { ...condition, initiatorDomains: [chrome.runtime.id] }
+      }
+    ]
+  });
+}
+
 // ── Init ───────────────────────────────────────────────
 (async function init() {
+  // Must finish before the first site loads
+  await applyEmbeddingRules().catch(console.error);
+
   const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
   currentTabId = tabs[0]?.id ?? null;
 

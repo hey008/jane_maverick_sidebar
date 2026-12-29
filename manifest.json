@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Jane Maverick's Sidebar",
-  "version": "1.0.0",
-  "description": "Browse any website in a pinnable sidebar with mobile view support.",
+  "version": "1.3.0",
+  "description": "Browse any website in a side panel, with pinned sites that keep playing in the background and built-in notes.",
   "permissions": [
     "sidePanel",
     "storage",
