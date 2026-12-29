@@ -647,3 +647,65 @@ body {
   color: #c42b1c;
   border-color: rgba(196, 43, 28, 0.3);
 }
+
+/* ── Notes panel ──────────────────────────────────────── */
+.notes-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.notes-panel[hidden] { display: none; }
+
+.notes-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.notes-select {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.notes-select:focus-visible { outline: 2px solid var(--accent); }
+
+.notes-text {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 14px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.notes-status {
+  min-height: 25px;
+  padding: 4px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+#btn-note-delete.confirming,
+#btn-note-delete.confirming:hover { background: var(--danger); color: #fff; }

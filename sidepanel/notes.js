@@ -199,6 +199,15 @@
   btnClose.addEventListener('click', closeNotes);
   btnSettings.addEventListener('click', closeNotes); // only one overlay at a time
 
+  // Picking a site or navigating brings the website back
+  sitesList.addEventListener('click', (e) => {
+    if (e.target.closest('.site-item')) closeNotes();
+  });
+  [btnBack, btnForward, btnRefresh].forEach(btn => btn.addEventListener('click', closeNotes));
+  urlInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && urlInput.value.trim()) closeNotes();
+  });
+
   // ── Init ─────────────────────────────────────────────
   // The button stays disabled until stored notes are loaded
   (async () => {

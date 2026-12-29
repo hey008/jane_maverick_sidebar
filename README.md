@@ -59,6 +59,13 @@ Click the **⚙ gear icon** in the toolbar to open the Manage Sites panel:
 | **+ Add Separator** | Inserts a draggable separator between groups |
 | **Reset to default sites** | Restores the curated 14-site preset (WhatsApp · Messenger / YouTube · YouTube Music / Facebook · Instagram · TikTok · X · LinkedIn / Reddit · Blognone) |
 
+### Notes
+Click the **notes icon** in the toolbar to open a plain-text editor in place of the website. The pinned icons stay visible, and clicking one returns to that site. Audio and video keep playing behind the editor.
+
+- Notes save automatically as you type and are stored locally in the extension; removing the extension deletes them
+- Switch between notes with the dropdown; the first line of a note is its title
+- Create, download as `.txt`, or delete a note (click delete twice to confirm)
+
 ### Site Separators
 Thin visual dividers group related icons in the pinned bar. Add, remove, or drag them freely in Manage Sites.
 
@@ -76,7 +83,7 @@ Favicons are fetched via Google's `faviconV2` API (which pulls directly from eac
 | Permission | Why it's needed |
 |---|---|
 | `sidePanel` | Open and control the browser side panel |
-| `storage` | Persist last URL per tab and the quick-sites list |
+| `storage` | Persist last URL per tab, the quick-sites list, and notes |
 | `tabs` | Read active tab ID for per-tab URL state; open links in new tabs |
 | `declarativeNetRequest` + `declarativeNetRequestWithHostAccess` | Remove `X-Frame-Options` / `CSP` response headers; override `Sec-Fetch-*` request headers |
 | `contextMenus` | Add the "Add to Sidebar" right-click menu item |
@@ -93,7 +100,8 @@ sidebar/
 ├── sidepanel/
 │   ├── sidepanel.html          # Sidebar UI markup
 │   ├── sidepanel.css           # Styles (light + dark mode via prefers-color-scheme)
-│   └── sidepanel.js            # Navigation, frame pool, quick-sites, manage panel logic
+│   ├── sidepanel.js            # Navigation, frame pool, quick-sites, manage panel logic
+│   └── notes.js                # Plain-text notes editor
 ├── icons/
 │   ├── icon16.png
 │   ├── icon32.png
