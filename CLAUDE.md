@@ -4,9 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websites in iframes, with a bar of pinned sites. Plain JavaScript, HTML and CSS: no dependencies, build step, linter or test suite.
+A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websites in iframes, with a bar of pinned sites. Plain JavaScript, HTML and CSS: no dependencies, build step or linter.
 
 ## Commands
+
+- **Test**: `node tests/run.mjs [extension-dir]` drives the real extension in Chromium (about 15 seconds). It finds Playwright's Chromium or uses `CHROME_BIN`; Google Chrome itself won't work because it ignores `--load-extension`. Tests run offline on purpose: the default site carries ads that automated runs must not load.
+- **Release**: `scripts/release.sh` (`--dry-run` pushes nothing). See `RELEASE.md`. It pushes `main` and `release`, so run it only when asked.
 
 - **Run**: open `chrome://extensions` (or `edge://extensions`), enable Developer mode, click **Load unpacked** and select the repo root.
 - **Apply changes**: click ↻ on the extension card, then reopen the side panel.

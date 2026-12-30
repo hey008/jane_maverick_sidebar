@@ -815,7 +815,10 @@ ctxRemove.addEventListener('click', () => {
 
 // Close context menu on any click outside it
 document.addEventListener('click',       (e) => { if (!ctxMenu.contains(e.target)) closeCtxMenu(); });
-document.addEventListener('contextmenu', (e) => { if (!ctxMenu.contains(e.target)) closeCtxMenu(); });
+document.addEventListener('contextmenu', (e) => {
+  // The right-click that opens the menu also bubbles up to here
+  if (!ctxMenu.contains(e.target) && !e.target.closest('.site-item')) closeCtxMenu();
+});
 
 async function addCurrentSite() {
   const slot = activeSlot();

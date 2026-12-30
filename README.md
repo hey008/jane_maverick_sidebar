@@ -116,6 +116,8 @@ sidebar/
 │   ├── icon48.png
 │   └── icon128.png
 ├── generate_icons.py           # Helper script to regenerate PNG icons
+├── tests/                      # End-to-end tests (node tests/run.mjs)
+├── scripts/release.sh          # Tests, packages and releases (see RELEASE.md)
 └── .claude/
     └── settings.json           # Claude Code hooks (auto-commit on file save)
 ```
@@ -131,6 +133,7 @@ sidebar/
 - **Hover labels** — hovering an icon in the pinned bar shows its title
 - **Rename sites** — the pencil button in Manage Sites now edits the title as well as the URL
 - **We Love Phuket** is always shown in the pinned bar; its visibility toggle was removed
+- **Right-click menu fix** — right-clicking an icon in the pinned bar now opens its menu; it used to close instantly
 
 ### v1.2.0 — 2026-06-08
 
