@@ -8,6 +8,7 @@
 //   note_<id> = { id, text, format, updatedAt, writer }
 //
 // format is 'text' or 'markdown'; notes saved before it existed count as 'text'.
+// Markdown notes are edited as rich text, but text always holds the Markdown.
 //
 (() => {
   const NOTE_PREFIX   = 'note_';
@@ -18,9 +19,11 @@
   const panel       = document.getElementById('notes-panel');
   const select      = document.getElementById('notes-select');
   const textarea    = document.getElementById('notes-text');
-  const preview     = document.getElementById('notes-preview');
+  const rich        = document.getElementById('notes-rich');
+  const toolbar     = document.getElementById('notes-toolbar');
+  const linkBar     = document.getElementById('notes-link-bar');
   const formatSel   = document.getElementById('notes-format');
-  const btnPreview  = document.getElementById('btn-note-preview');
+  const btnSource   = document.getElementById('btn-note-source');
   const status      = document.getElementById('notes-status');
   const btnNew      = document.getElementById('btn-note-new');
   const btnDownload = document.getElementById('btn-note-download');
@@ -30,7 +33,7 @@
   const notes = new Map(); // id → note
   const dirty = new Set(); // ids with unsaved text
   let currentId    = null;
-  let previewing   = false; // only applies to Markdown notes
+  let showSource   = false; // edit a Markdown note's source instead of rich text
   let saveTimer    = null;
   let confirmTimer = null;
 
@@ -38,8 +41,8 @@
   function noteTitle(note) {
     const line = note.text.split('\n').find(l => l.trim());
     if (!line) return 'Untitled note';
-    const title = isMarkdown(note) ? line.trim().replace(/^#{1,6}\s+/, '') : line.trim();
-    return title.slice(0, 60);
+    const title = isMarkdown(note) ? renderMarkdown(line).textContent.trim() : line.trim();
+    return title.slice(0, 60) || 'Untitled note';
   }
 
   function isMarkdown(note) { return note.format === 'markdown'; }
@@ -53,36 +56,32 @@
     select.value = currentId;
   }
 
-  // Show the editor or the preview, matching the current note's format
+  const richEditor = createRichEditor({ root: rich, toolbar, linkBar, onChange: noteEdited });
+
+  // Load the current note into whichever editor suits its format
   function renderView() {
     const note = notes.get(currentId);
     const markdown = isMarkdown(note);
-    const showPreview = markdown && previewing;
+    const useRich = markdown && !showSource;
     formatSel.value = markdown ? 'markdown' : 'text';
-    textarea.placeholder = markdown ? 'Write in Markdown…' : 'Write a note…';
-    btnPreview.hidden = !markdown;
-    btnPreview.textContent = showPreview ? 'Edit' : 'Preview';
-    textarea.hidden = showPreview;
-    preview.hidden = !showPreview;
-    if (!showPreview) { preview.replaceChildren(); return; }
-    if (note.text.trim()) {
-      preview.replaceChildren(renderMarkdown(note.text));
-    } else {
-      const empty = document.createElement('p');
-      empty.className = 'notes-preview-empty';
-      empty.textContent = 'Nothing to preview yet';
-      preview.replaceChildren(empty);
-    }
+    btnSource.hidden = !markdown;
+    btnSource.setAttribute('aria-pressed', String(showSource));
+    toolbar.hidden = !useRich;
+    rich.hidden = !useRich;
+    textarea.hidden = useRich;
+    textarea.value = useRich ? '' : note.text;
+    richEditor.setMarkdown(useRich ? note.text : '');
   }
 
-  function focusView() { (textarea.hidden ? preview : textarea).focus(); }
+  function focusView() {
+    if (rich.hidden) textarea.focus();
+    else richEditor.focus();
+  }
 
   function showNote(id) {
     resetDeleteConfirm();
     currentId = id;
-    textarea.value = notes.get(id).text;
     status.textContent = '';
-    preview.scrollTop = 0;
     renderView();
     renderSelect();
   }
@@ -119,16 +118,19 @@
     }
   }
 
-  textarea.addEventListener('input', () => {
+  function noteEdited(text) {
     const note = notes.get(currentId);
-    note.text = textarea.value;
+    if (note.text === text) return;
+    note.text = text;
     note.updatedAt = Date.now();
     dirty.add(currentId);
     status.textContent = 'Saving…';
     renderSelect();
     clearTimeout(saveTimer);
     saveTimer = setTimeout(save, SAVE_DELAY_MS);
-  });
+  }
+
+  textarea.addEventListener('input', () => noteEdited(textarea.value));
 
   // Don't lose the last keystrokes when the side panel closes
   window.addEventListener('pagehide', save);
@@ -141,17 +143,17 @@
 
   btnNew.addEventListener('click', () => {
     save();
-    previewing = false;
+    showSource = false;
     const blank = sortedNotes().find(n => !n.text);
     if (blank) showNote(blank.id);
     else createNote();
-    textarea.focus();
+    focusView();
   });
 
   formatSel.addEventListener('change', () => {
     const note = notes.get(currentId);
     note.format = formatSel.value;
-    previewing = false;
+    showSource = false;
     renderView();
     renderSelect();
     if (note.text || note.writer) { // blank unsaved notes stay out of storage
@@ -160,8 +162,8 @@
     }
   });
 
-  btnPreview.addEventListener('click', () => {
-    previewing = !previewing;
+  btnSource.addEventListener('click', () => {
+    showSource = !showSource;
     renderView();
     focusView();
   });
@@ -216,6 +218,7 @@
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     let changed = false;
+    let currentChanged = false;
     for (const [key, { newValue }] of Object.entries(changes)) {
       if (!key.startsWith(NOTE_PREFIX)) continue;
       const id = key.slice(NOTE_PREFIX.length);
@@ -224,12 +227,12 @@
       if (newValue) notes.set(id, newValue);
       else notes.delete(id);
       changed = true;
+      if (id === currentId) currentChanged = true;
     }
     if (!changed || currentId === null) return;
     const current = notes.get(currentId);
     if (!current) { showLatestNote(); return; }
-    if (textarea.value !== current.text) textarea.value = current.text;
-    renderView();
+    if (currentChanged) renderView();
     renderSelect();
   });
 

@@ -65,8 +65,10 @@ Click the **notes icon** below We Love Phuket in the pinned bar to open a text e
 
 - Notes save automatically as you type and are stored locally in the extension; removing the extension deletes them
 - Switch between notes with the dropdown; the first line of a note is its title
-- Set each note to **Plain text** or **Markdown** with the selector at the bottom; Markdown notes have a **Preview** button
-- Markdown supports headings, bold, italic, strikethrough, code, links, lists, task lists, quotes, tables and rules. HTML is shown as text, and images appear as links
+- Set each note to **Plain text** or **Rich text** with the selector at the bottom
+- Rich text has a toolbar for headings, bold, italic, strikethrough, lists, checklists, links, quotes and code. Typing `# `, `- `, `1. `, `[] ` or `> ` at the start of a line also applies the format
+- Rich text notes are saved as Markdown; the **Markdown** button shows and edits the source. HTML is shown as text, and images appear as links
+- Ctrl/⌘-click a link to open it
 - Create, download (`.txt` or `.md`), or delete a note (click delete twice to confirm)
 
 ### Site Separators
@@ -105,8 +107,9 @@ sidebar/
 │   ├── sidepanel.html          # Sidebar UI markup
 │   ├── sidepanel.css           # Styles (light + dark mode via prefers-color-scheme)
 │   ├── sidepanel.js            # Navigation, frame pool, embedding rules, quick-sites, manage panel logic
-│   ├── markdown.js             # Markdown renderer for note previews
-│   └── notes.js                # Notes editor (plain text and Markdown)
+│   ├── markdown.js             # Converts Markdown to DOM and back
+│   ├── richtext.js             # Rich text editor used by notes
+│   └── notes.js                # Notes panel: storage, switching, plain text
 ├── icons/
 │   ├── icon16.png
 │   ├── icon32.png
@@ -124,7 +127,7 @@ sidebar/
 ### v1.3.0 — 2026-12-29
 
 - **Security fix** — header rules now apply only to the side panel; earlier versions removed `X-Frame-Options` and `Content-Security-Policy` from every page in the browser
-- **Notes** — plain-text and Markdown notes, opened from the pinned bar, with autosave, Markdown preview and `.txt`/`.md` download
+- **Notes** — plain-text and rich-text notes, opened from the pinned bar, with autosave, Markdown storage and `.txt`/`.md` download
 - **Hover labels** — hovering an icon in the pinned bar shows its title
 - **Rename sites** — the pencil button in Manage Sites now edits the title as well as the URL
 - **We Love Phuket** is always shown in the pinned bar; its visibility toggle was removed

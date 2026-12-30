@@ -30,7 +30,11 @@ A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websi
 
 ### Notes editor
 
-`sidepanel/markdown.js` provides `renderMarkdown(text)` for previews. It builds DOM nodes and must never use `innerHTML` with note text, since previews run in the privileged extension page.
+Rich text notes are stored as Markdown (`format: 'markdown'`) and converted on load and on every edit:
+
+- `sidepanel/markdown.js`: `renderMarkdown(text)` builds DOM and `toMarkdown(element)` reverses it. A change to one usually needs a matching change in the other, or notes lose content when saved. Never assign note text or pasted HTML to `innerHTML`; this runs in the privileged extension page.
+- `sidepanel/richtext.js`: `createRichEditor()`, a `contenteditable` driven by `execCommand`. Checklist state is `data-task="todo|done"` on the `<li>`, and its checkbox is a CSS pseudo-element.
+- Opening a note must not rewrite it: `toMarkdown` runs only after an edit.
 
 `sidepanel/notes.js` is a classic script loaded after `sidepanel.js` and uses its globals (`btnNotes`, toolbar elements, `sitesList`, `closeManagePanel`). The notes panel sits inside `#frame-shell`, so it covers the iframes but not the sites bar; Manage Sites covers both. Opening one closes the other, and clicking a site icon or using the navigation controls closes notes. `renderSitesBar()` re-attaches the existing `#btn-notes` element instead of rebuilding it, which keeps its listeners.
 
