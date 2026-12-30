@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- 96x96 artwork with the 16px transparent border Chrome asks for -->
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="#1b97d5"/>
+  <path d="M77 34H39a9 9 0 0 0-9 9v42a9 9 0 0 0 9 9h38z" fill="#fff"/>
+  <path d="M76 34h13a9 9 0 0 1 9 9v42a9 9 0 0 1-9 9H76z" fill="#10314d"/>
+  <circle cx="87" cy="47" r="4.5" fill="#ff6f9f"/>
+  <circle cx="87" cy="64" r="4.5" fill="#fff"/>
+  <circle cx="87" cy="81" r="4.5" fill="#3dbb77"/>
+  <path d="M40 49h26M40 64h26M40 79h16" stroke="#b9dcef" stroke-width="6" stroke-linecap="round"/>
+</svg>

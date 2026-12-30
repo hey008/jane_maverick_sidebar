@@ -60,9 +60,10 @@ side panel, sidebar browser, pinned sites, web panel, notes, markdown notes
 |---|---|
 | `1-home.png` to `4-manage-sites.png` | Screenshots, 1280 × 800, both stores |
 | `promo-440x280.png` | Small promo tile, both stores |
-| `../icons/icon128.png` | Edge logo (Edge recommends 300 × 300) |
+| `store-icon-128.png` | Chrome store icon, 128 × 128 with a transparent border |
+| `edge-logo-300.png` | Edge logo, 300 × 300 |
 
-To remake them, run `node store/screenshots.mjs <unzipped store package>`.
+To remake the screenshots, run `node store/screenshots.mjs <unzipped store package>`. For the icons, edit `store/icon.svg` and run `node store/icons.mjs`.
 
 # Privacy tab
 
