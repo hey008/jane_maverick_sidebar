@@ -43,7 +43,7 @@ The tests run offline with made-up pages, so check these in Chrome **and** Edge.
 - [ ] YouTube keeps playing after you switch to another site
 - [ ] Right-click a page → **Add to Sidebar** works
 - [ ] Notes work with a Thai keyboard
-- [ ] **No Google Ads appear in the sidebar, including after clicking links on the home page**
+- [ ] **No Google Ads or affiliate links on the sidebar's home page, and its links open in normal tabs**
 
 ## 4. Upload
 

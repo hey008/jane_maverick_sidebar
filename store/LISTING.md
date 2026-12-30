@@ -38,12 +38,12 @@ PRIVACY
 GOOD TO KNOW
 • Some websites may not work fully inside a side panel
 • So that sites can load in the panel, the extension removes some of their security headers there. Pages in your normal tabs are not changed.
-• The sidebar opens on We Love Phuket, a Phuket travel guide run by the developer. Some links on that page are affiliate links: if you book through them, we may earn a commission at no extra cost to you.
+• The sidebar opens on We Love Phuket, a Phuket travel guide run by the developer. Its links open in normal tabs.
 
 This extension is not affiliated with or endorsed by the websites shown in the screenshots.
 ```
 
-If you remove the affiliate links from the home page, delete the sentence about them here and in the privacy policy.
+The home page has no Google Ads or affiliate links. Keep it that way: Chrome doesn't allow AdSense in extensions and restricts [affiliate links](https://developer.chrome.com/docs/webstore/program-policies/affiliate-ads).
 
 ## Category and language
 
@@ -106,11 +106,11 @@ The form asks what the extension collects, and the labels may differ slightly be
 
 ## Privacy policy link
 
-`https://welovephuket.com/privacy`, after adding `store/privacy-section.html` to that page.
+`https://welovephuket.com/privacy`. The extension's section is live; `store/privacy-section.html` is a copy.
 
 # Before submitting
 
-- [ ] Privacy section is live on the website
-- [ ] Links on the ad-free page open in normal tabs (`<base target="_blank">`)
-- [ ] Decision made about affiliate links on the ad-free page. Chrome only allows them in extensions when they give users a direct benefit, such as a discount: <https://developer.chrome.com/docs/webstore/program-policies/affiliate-ads>
+- [x] Privacy section is live on the website (checked 2026-12-30)
+- [x] Links on the ad-free page open in normal tabs (`<base target="_blank">`)
+- [x] No affiliate links or Google Ads on the ad-free page
 - [ ] Manual checks in `RELEASE.md` are done
