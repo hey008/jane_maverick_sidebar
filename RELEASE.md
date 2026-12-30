@@ -1,5 +1,14 @@
 # Release procedure
 
+There are two versions of the home page:
+
+| Version | Opens | Set in |
+|---|---|---|
+| Development (**Load unpacked** from this folder) | `https://welovephuket.com` | `sidepanel/config.js` |
+| Store (the zip) | `https://welovephuket.com/ads_free/` | `STORE_HOME` in `scripts/release.sh` |
+
+Always upload the zip from the script. Never zip this folder by hand, or the store gets the development version.
+
 ## 1. Prepare
 
 1. Raise `version` in `manifest.json`. Stores reject a version they already have.
@@ -15,10 +24,11 @@ scripts/release.sh
 The script stops at the first problem. In order, it:
 
 1. Checks that `main` is committed and up to date, and that the version is new
-2. Builds the zip from the committed files (only what the extension needs)
-3. Runs every test against that zip's contents
-4. Merges `main` into `release` and pushes both to GitHub
-5. Saves the package as `dist/sidebar-vX.Y.Z.zip`
+2. Checks that the store home page, `https://welovephuket.com/ads_free/`, is up and has no Google Ads code
+3. Builds the zip from the committed files, with that page as the home page
+4. Runs every test against that zip's contents
+5. Merges `main` into `release` and pushes both to GitHub
+6. Saves the package as `dist/sidebar-vX.Y.Z.zip`
 
 If a test fails, nothing is pushed. To test and package without pushing, use `scripts/release.sh --dry-run`.
 
@@ -33,7 +43,7 @@ The tests run offline with made-up pages, so check these in Chrome **and** Edge.
 - [ ] YouTube keeps playing after you switch to another site
 - [ ] Right-click a page → **Add to Sidebar** works
 - [ ] Notes work with a Thai keyboard
-- [ ] **No Google Ads appear on welovephuket.com inside the sidebar**
+- [ ] **No Google Ads appear in the sidebar, including after clicking links on the home page**
 
 ## 4. Upload
 

@@ -53,7 +53,7 @@ function attachFaviconFallback(img, hostname, letter) {
 // ── Default sites (always shown, cannot be removed) ────
 const DEFAULT_SITES = [
   {
-    url:       'https://welovephuket.com',
+    url:       HOME_URL,
     hostname:  'welovephuket.com',
     title:     'We Love Phuket',
     favicon:   faviconUrl('welovephuket.com'),
@@ -141,7 +141,7 @@ async function applyEmbeddingRules() {
   currentTabId = tabs[0]?.id ?? null;
 
   const stored = await chrome.storage.local.get({
-    [tabUrlKey(currentTabId)]: 'https://welovephuket.com',
+    [tabUrlKey(currentTabId)]: HOME_URL,
     showNotesInBar: true
   });
   _showNotesInBar = stored.showNotesInBar;
@@ -401,7 +401,7 @@ function forceCloseSlot(hostname) {
   if (!slot) return;
   slot.iframe.remove();
   slots.delete(hostname);
-  if (activeKey === hostname) switchToSlot('main', 'https://welovephuket.com');
+  if (activeKey === hostname) switchToSlot('main', HOME_URL);
   updateSlotIndicators();
 }
 
@@ -413,7 +413,7 @@ async function removeSite(idx, hostname) {
   await chrome.storage.local.set({ quickSites });
   const slot = slots.get(hostname);
   if (slot) { slot.iframe.remove(); slots.delete(hostname); }
-  if (activeKey === hostname) switchToSlot('main', 'https://welovephuket.com');
+  if (activeKey === hostname) switchToSlot('main', HOME_URL);
   renderSitesBar();
 }
 
@@ -734,7 +734,7 @@ async function resetToDefaultSites() {
   slots.forEach((slot, key) => {
     if (key !== 'main') { slot.iframe.remove(); slots.delete(key); }
   });
-  if (activeKey !== 'main') switchToSlot('main', 'https://welovephuket.com');
+  if (activeKey !== 'main') switchToSlot('main', HOME_URL);
   renderSitesBar();
   renderManagePanel();
 }

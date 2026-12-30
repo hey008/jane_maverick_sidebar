@@ -106,6 +106,7 @@ sidebar/
 ├── sidepanel/
 │   ├── sidepanel.html          # Sidebar UI markup
 │   ├── sidepanel.css           # Styles (light + dark mode via prefers-color-scheme)
+│   ├── config.js               # Home page (replaced in the store package)
 │   ├── sidepanel.js            # Navigation, frame pool, embedding rules, quick-sites, manage panel logic
 │   ├── markdown.js             # Converts Markdown to DOM and back
 │   ├── richtext.js             # Rich text editor used by notes
@@ -125,6 +126,10 @@ sidebar/
 ---
 
 ## Changelog
+
+### v1.3.1 — 2026-12-30
+
+- **Ad-free home page** — the store version opens `https://welovephuket.com/ads_free/`; a copy loaded from this repository opens `https://welovephuket.com`
 
 ### v1.3.0 — 2026-12-29
 

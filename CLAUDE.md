@@ -58,9 +58,13 @@ Rich text notes are stored as Markdown (`format: 'markdown'`) and converted on l
 - Don't use `initiatorDomains` to scope the header-removal rule. Links clicked inside a framed site are initiated by that site, so they would be blocked.
 - Versions before 1.3.0 left browser-wide dynamic rules (IDs 1 and 3). Both `background.js` and `applyEmbeddingRules()` delete them, because `onInstalled` cleanup alone didn't remove them in an upgrade test.
 
+### Home page: development and store versions
+
+`HOME_URL` comes from `sidepanel/config.js`. `scripts/release.sh` overwrites that file in the store package with the ad-free page (`STORE_HOME`), because AdSense isn't allowed inside a published extension. Use `HOME_URL` rather than writing the address in code, and don't add other development/store differences without updating the tests (`EXPECTED_HOME`).
+
 ### Duplicated values to keep in sync
 
-- The default site (`welovephuket.com`) is in `DEFAULT_SITES`, in hardcoded fallback URLs throughout `sidepanel.js`, and in `PROTECTED` in `background.js`.
+- The default site's hostname (`welovephuket.com`) is in `DEFAULT_SITES` and in `PROTECTED` in `background.js`.
 - The favicon URL template is in `faviconUrl()` in `sidepanel.js` and inline in `background.js`.
 
 ### Drag-and-drop

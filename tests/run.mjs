@@ -1,4 +1,5 @@
 // node tests/run.mjs [extension-dir]   (default: the repo root)
+// EXPECTED_HOME sets the home page the extension should open on.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,6 +9,7 @@ import { launch, startServer, input, until, wait } from './harness.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const extension = path.resolve(process.argv[2] ?? path.join(here, '..'));
 const J = JSON.stringify;
+const home = process.env.EXPECTED_HOME ?? 'https://welovephuket.com';
 
 const suites = {
   // ── Header rules, in the real side panel ─────────────
@@ -65,7 +67,10 @@ const suites = {
       return target.url;
     };
 
-    check('opens on the default site', await url(), 'https://welovephuket.com');
+    check('opens on the home page', await url(), home);
+    await ui.click('.site-item[data-default]');
+    check('default icon opens the home page', await url(), home);
+    await ui.click('.site-item[data-default] .site-close-btn');
     check('address: full URL', (await enter(`${A}/one`), await url()), `${A}/one`);
     check('address: domain gets https', await page.eval(`normalizeUrl('example.com/x')`), 'https://example.com/x');
     check('address: words search Google', await page.eval(`normalizeUrl('phuket beach')`), 'https://www.google.com/search?q=phuket%20beach');
