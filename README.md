@@ -116,7 +116,6 @@ sidebar/
 │   ├── icon32.png
 │   ├── icon48.png
 │   └── icon128.png
-├── generate_icons.py           # Helper script to regenerate PNG icons
 ├── store/                      # Store listing text, privacy text and images
 ├── tests/                      # End-to-end tests (node tests/run.mjs)
 ├── scripts/release.sh          # Tests, packages and releases (see RELEASE.md)
@@ -127,6 +126,10 @@ sidebar/
 ---
 
 ## Changelog
+
+### v1.3.4 — 2026-12-30
+
+- **New icon** in the toolbar, extensions page and store listing
 
 ### v1.3.3 — 2026-12-30
 

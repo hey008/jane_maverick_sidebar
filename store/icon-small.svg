@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Drawn on the 16px grid, without the lines and dots that blur at this size -->
+  <rect width="16" height="16" rx="3.5" fill="#1b97d5"/>
+  <path d="M10 3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6z" fill="#fff"/>
+  <path d="M10 3h2a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2z" fill="#10314d"/>
+  <rect x="11" y="5" width="1" height="2" fill="#ff6f9f"/>
+  <rect x="11" y="9" width="1" height="2" fill="#fff"/>
+</svg>

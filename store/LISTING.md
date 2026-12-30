@@ -63,7 +63,7 @@ side panel, sidebar browser, pinned sites, web panel, notes, markdown notes
 | `store-icon-128.png` | Chrome store icon, 128 × 128 with a transparent border |
 | `edge-logo-300.png` | Edge logo, 300 × 300 |
 
-To remake the screenshots, run `node store/screenshots.mjs <unzipped store package>`. For the icons, edit `store/icon.svg` and run `node store/icons.mjs`.
+To remake the screenshots, run `node store/screenshots.mjs <unzipped store package>`. For the icons, edit `store/icon.svg` (and `icon-small.svg` for 16px) and run `node store/icons.mjs`.
 
 # Privacy tab
 

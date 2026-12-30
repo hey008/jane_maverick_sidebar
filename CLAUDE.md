@@ -14,7 +14,7 @@ A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websi
 - **Run**: open `chrome://extensions` (or `edge://extensions`), enable Developer mode, click **Load unpacked** and select the repo root.
 - **Apply changes**: click ↻ on the extension card, then reopen the side panel.
 - **Syntax check**: `node --check <file>`.
-- **Regenerate icons**: `python3 generate_icons.py` from the repo root (stdlib only; overwrites `icons/*.png`).
+- **Regenerate icons**: edit `store/icon.svg` (`store/icon-small.svg` for 16px), then run `node store/icons.mjs`. It overwrites `icons/*.png` and the store icons.
 
 ## Auto-commit hook
 
