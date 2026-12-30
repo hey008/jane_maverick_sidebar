@@ -27,7 +27,7 @@ A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websi
 
 ### Storage keys
 
-- `quickSites`: ordered array mixing sites `{ url, hostname, title, favicon }` and `{ type: 'separator' }`. Array indices identify items for removal, editing and drag-and-drop, so don't filter out separators before computing an index.
+- `quickSites`: ordered array mixing sites `{ url, hostname, title, favicon }` and `{ type: 'separator' }`. Array indices identify items for removal, editing and drag-and-drop, so don't filter out separators before computing an index. `background.js` fills it with `PRESET_SITES` (`sidepanel/default-sites.js`) on first install only, never on update.
 - `showNotesInBar`: whether the notes button appears in the bar. The default site is always shown.
 - `tabUrl_<tabId>`: last sidebar URL for a tab; the worker removes it when the tab closes.
 - `note_<id>`: one note, `{ id, text, format, updatedAt, writer }`. `format` is `'text'` or `'markdown'`; older notes lack it and count as text. `writer` identifies the panel that saved it, so a panel can ignore `storage.onChanged` events from its own writes.
@@ -66,7 +66,6 @@ Rich text notes are stored as Markdown (`format: 'markdown'`) and converted on l
 ### Duplicated values to keep in sync
 
 - The default site's hostname (`welovephuket.com`) is in `DEFAULT_SITES` and in `PROTECTED` in `background.js`.
-- The favicon URL template is in `faviconUrl()` in `sidepanel.js` and inline in `background.js`.
 
 ### Drag-and-drop
 
@@ -75,4 +74,3 @@ In the Manage Sites drop handler, read `_dragSrcIdx` before any `await`: `dragen
 ## README discrepancies
 
 - The README says switching browser tabs restores that tab's URL. The panel only reads the active tab ID once, in `init()`, and has no `tabs.onActivated` listener.
-- The README describes the reset preset as 14 sites including X. `RESET_QUICK_SITES` has 11 sites and 3 separators, with Google Translate and no X.

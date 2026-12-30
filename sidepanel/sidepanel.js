@@ -33,10 +33,6 @@ let currentTabId = null;
 function tabUrlKey(id) { return id ? `tabUrl_${id}` : 'tabUrl_default'; }
 
 // ── Favicon helpers ────────────────────────────────────
-function faviconUrl(hostname) {
-  return `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${hostname}&size=128`;
-}
-
 function attachFaviconFallback(img, hostname, letter) {
   let stage = 0;
   img.addEventListener('error', () => {
@@ -59,24 +55,6 @@ const DEFAULT_SITES = [
     favicon:   faviconUrl('welovephuket.com'),
     isDefault: true
   }
-];
-
-// ── Default quick-sites preset (used by "Reset to default") ────
-const RESET_QUICK_SITES = [
-  { url: 'https://web.whatsapp.com',      hostname: 'web.whatsapp.com',  title: 'WhatsApp',      favicon: faviconUrl('web.whatsapp.com') },
-  { url: 'https://www.messenger.com',      hostname: 'www.messenger.com', title: 'Messenger',     favicon: faviconUrl('www.messenger.com') },
-  { type: 'separator' },
-  { url: 'https://youtube.com',           hostname: 'youtube.com',       title: 'YouTube',       favicon: faviconUrl('youtube.com') },
-  { url: 'https://music.youtube.com',     hostname: 'music.youtube.com', title: 'YouTube Music', favicon: faviconUrl('music.youtube.com') },
-  { type: 'separator' },
-  { url: 'https://facebook.com',          hostname: 'facebook.com',      title: 'Facebook',      favicon: faviconUrl('facebook.com') },
-  { url: 'https://www.instagram.com',     hostname: 'www.instagram.com', title: 'Instagram',     favicon: faviconUrl('www.instagram.com') },
-  { url: 'https://www.tiktok.com',        hostname: 'www.tiktok.com',    title: 'TikTok',        favicon: faviconUrl('www.tiktok.com') },
-  { url: 'https://www.linkedin.com',      hostname: 'www.linkedin.com',  title: 'LinkedIn',      favicon: faviconUrl('www.linkedin.com') },
-  { type: 'separator' },
-  { url: 'https://translate.google.com',  hostname: 'translate.google.com', title: 'Google Translate', favicon: faviconUrl('translate.google.com') },
-  { url: 'https://www.reddit.com',        hostname: 'www.reddit.com',    title: 'Reddit',        favicon: faviconUrl('www.reddit.com') },
-  { url: 'https://www.blognone.com',      hostname: 'www.blognone.com',  title: 'Blognone',      favicon: faviconUrl('www.blognone.com') },
 ];
 
 // ── Embedding rules ────────────────────────────────────
@@ -729,7 +707,7 @@ async function saveEditedSite(idx, title, rawUrl) {
 }
 
 async function resetToDefaultSites() {
-  await chrome.storage.local.set({ quickSites: RESET_QUICK_SITES });
+  await chrome.storage.local.set({ quickSites: PRESET_SITES });
   // Destroy all slots except main
   slots.forEach((slot, key) => {
     if (key !== 'main') { slot.iframe.remove(); slots.delete(key); }

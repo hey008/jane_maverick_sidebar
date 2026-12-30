@@ -67,6 +67,12 @@ const suites = {
       return target.url;
     };
 
+    await until(async () => (await stored()).length, 'the default sites').catch(() => {});
+    const preset = ['WhatsApp', 'Messenger', '---', 'YouTube', 'YouTube Music', '---', 'Facebook', 'Instagram', 'TikTok', 'LinkedIn', '---', 'Google Translate', 'Reddit'];
+    check('new installs start with the default sites', await names(), preset);
+    check('their icons are in the bar', await until(() => page.eval(`document.querySelectorAll('.site-item:not([data-default])').length === 10`), 'icons').catch(() => false), true);
+    await page.eval(`chrome.storage.local.set({ quickSites: [] })`);
+    await until(() => page.eval(`!document.querySelector('.site-item:not([data-default])')`), 'an empty bar');
     check('opens on the home page', await url(), home);
     await ui.click('.site-item[data-default]');
     check('default icon opens the home page', await url(), home);
@@ -129,9 +135,9 @@ const suites = {
     await ui.click('#btn-settings');
     check('gear opens Manage Sites', await visible('manage-panel'), true);
     await ui.click('#btn-reset-sites');
-    await until(async () => (await stored()).length === 14, 'the preset');
-    await until(() => page.eval(`document.querySelectorAll('.manage-item[data-drag-idx]').length === 14`), 'the list');
-    check('reset restores the preset', (await names()).slice(0, 4), ['WhatsApp', 'Messenger', '---', 'YouTube']);
+    await until(async () => (await stored()).length === 13, 'the preset');
+    await until(() => page.eval(`document.querySelectorAll('.manage-item[data-drag-idx]').length === 13`), 'the list');
+    check('reset restores the default sites', await names(), preset);
     await ui.click('[aria-label="Edit WhatsApp"]');
     await ui.key('a', 4, ['selectAll']);
     await ui.type('Work chat');
@@ -163,15 +169,15 @@ const suites = {
     check('drag to reorder', (await names()).slice(0, 4), ['Messenger', '---', 'YouTube', 'Work chat']);
     await until(() => page.eval(`!!document.querySelector('.manage-item[data-drag-idx="3"] [aria-label="Remove Work chat"]')`), 'the row');
     await ui.click('[aria-label="Remove Work chat"]');
-    await until(async () => (await stored()).length === 13, 'removal').catch(() => {});
+    await until(async () => (await stored()).length === 12, 'removal').catch(() => {});
     check('trash removes a site', (await names()).includes('Work chat'), false);
     await ui.click('#btn-add-separator');
-    await until(async () => (await stored()).length === 14, 'the separator').catch(() => {});
+    await until(async () => (await stored()).length === 13, 'the separator').catch(() => {});
     check('add separator', (await names()).at(-1), '---');
-    await until(() => page.eval(`!!document.querySelector('.manage-item[data-drag-idx="13"] .manage-sep-remove')`), 'the separator row');
-    await ui.click('.manage-item[data-drag-idx="13"] .manage-sep-remove');
-    await until(async () => (await stored()).length === 13, 'removal').catch(() => {});
-    check('remove separator', (await names()).at(-1), 'Blognone');
+    await until(() => page.eval(`!!document.querySelector('.manage-item[data-drag-idx="12"] .manage-sep-remove')`), 'the separator row');
+    await ui.click('.manage-item[data-drag-idx="12"] .manage-sep-remove');
+    await until(async () => (await stored()).length === 12, 'removal').catch(() => {});
+    check('remove separator', (await names()).at(-1), 'Reddit');
     check('only Notes can be hidden', await page.eval(`[...document.querySelectorAll('.manage-section-vis-btn')].map(b => b.closest('.manage-item').querySelector('.manage-item-title').textContent)`), ['Notes']);
     const barHas = () => page.eval(`!!document.querySelector('#sites-list #btn-notes')`);
     await ui.click('.manage-section-vis-btn');
@@ -349,12 +355,14 @@ const suites = {
     check('random documents keep their text (up to 0.5% symbol jumbles allowed)', conversion.changed <= conversion.total * 0.005, true);
 
     // Restart the whole browser
+    await page.eval(`chrome.storage.local.set({ quickSites: [] })`);
     const before = await all();
     const { profile } = browser;
     await browser.close();
     browser = await launch(extension, profile);
     page = await browser.openPanelTab();
     check('notes survive a browser restart', await all(), before);
+    check('removed default sites stay removed', await page.eval(`chrome.storage.local.get('quickSites').then(o => o.quickSites)`), []);
     await browser.close();
   }
 };

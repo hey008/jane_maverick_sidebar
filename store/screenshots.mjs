@@ -19,7 +19,6 @@ const capture = async () => (await panel.send('Page.captureScreenshot', { format
 await panel.send('Emulation.setDeviceMetricsOverride', { width: 420, height: 720, deviceScaleFactor: 2, mobile: false });
 await panel.send('Emulation.setFocusEmulationEnabled', { enabled: true });
 await setTheme('dark');
-await panel.eval(`resetToDefaultSites()`);
 await until(() => panel.eval(`[...document.querySelectorAll('.site-favicon')].length > 10 && [...document.querySelectorAll('.site-favicon')].every(i => i.complete)`), 'site icons', 15000);
 await wait(3000); // let the home page finish drawing
 // Two frames have this address: the side panel's, and a blocked one in the tab that opened it

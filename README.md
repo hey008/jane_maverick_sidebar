@@ -58,7 +58,7 @@ Click the **⚙ gear icon** in the toolbar to open the Manage Sites panel:
 | Lock icon on default site row | Indicates the site cannot be removed |
 | User-added sites | Edit title and URL (pencil), remove (trash), or drag to reorder via the ⠿ handle |
 | **+ Add Separator** | Inserts a draggable separator between groups |
-| **Reset to default sites** | Restores the curated 14-site preset (WhatsApp · Messenger / YouTube · YouTube Music / Facebook · Instagram · TikTok · X · LinkedIn / Reddit · Blognone) |
+| **Reset to default sites** | Restores the sites that new installs start with (WhatsApp · Messenger / YouTube · YouTube Music / Facebook · Instagram · TikTok · LinkedIn / Google Translate · Reddit) |
 
 ### Notes
 Click the **notes icon** below We Love Phuket in the pinned bar to open a text editor in place of the website; click it again to close it. The pinned icons stay visible, and clicking one returns to that site. Audio and video keep playing behind the editor.
@@ -106,6 +106,7 @@ sidebar/
 │   ├── sidepanel.html          # Sidebar UI markup
 │   ├── sidepanel.css           # Styles (light + dark mode via prefers-color-scheme)
 │   ├── config.js               # Home page (replaced in the store package)
+│   ├── default-sites.js        # Default pinned sites and icon addresses
 │   ├── sidepanel.js            # Navigation, frame pool, embedding rules, quick-sites, manage panel logic
 │   ├── markdown.js             # Converts Markdown to DOM and back
 │   ├── richtext.js             # Rich text editor used by notes
@@ -126,6 +127,11 @@ sidebar/
 ---
 
 ## Changelog
+
+### v1.3.3 — 2026-12-30
+
+- **Default sites on first install** — the pinned bar no longer starts empty; existing users keep their own list
+- **Blognone** removed from the default sites
 
 ### v1.3.2 — 2026-12-30
 

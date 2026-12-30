@@ -1,12 +1,14 @@
 'use strict';
 
+importScripts('sidepanel/default-sites.js'); // faviconUrl, PRESET_SITES
+
 // ── Toolbar button opens the side panel ───────────────
 chrome.sidePanel
   .setPanelBehavior({ openPanelOnActionClick: true })
   .catch(console.error);
 
 // ── On install / update ────────────────────────────────
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   // Versions before 1.3.0 stored header rules here that applied to every tab.
   // The side panel now registers its own and repeats this cleanup
   // (see applyEmbeddingRules in sidepanel.js).
@@ -22,6 +24,12 @@ chrome.runtime.onInstalled.addListener(() => {
       contexts: ['page']
     });
   });
+
+  // New installs start with the default sites; updates keep the user's own list
+  if (reason === 'install') {
+    const { quickSites } = await chrome.storage.local.get('quickSites');
+    if (!quickSites) await chrome.storage.local.set({ quickSites: PRESET_SITES });
+  }
 });
 
 // ── Clean up per-tab URL key when a tab is closed ──────
@@ -42,7 +50,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   } catch { return; }
 
   const title   = tab.title || hostname;
-  const favicon = `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${hostname}&size=128`;
+  const favicon = faviconUrl(hostname);
 
   const PROTECTED = ['welovephuket.com'];
   const { quickSites = [] } = await chrome.storage.local.get({ quickSites: [] });
