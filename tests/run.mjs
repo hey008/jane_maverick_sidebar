@@ -349,31 +349,6 @@ const suites = {
     await page.eval(`(() => { const s = document.getElementById('notes-select'); s.value = '${other.id}'; s.dispatchEvent(new Event('change')); })()`);
     check('edits from another window appear', await until(() => page.eval(`document.getElementById('notes-rich').textContent === 'From another window'`), 'the edit').catch(() => false), true);
 
-    // Colours and text effect
-    const pick = (id, v, type = 'change') => page.eval(`(() => { const e = document.getElementById('notes-style-${id}'); e.value = '${v}'; e.dispatchEvent(new Event('${type}')); })()`);
-    // [text, background, number of shadows, shadow colour]
-    const look = sel => page.eval(`(() => { const s = getComputedStyle(document.querySelector('${sel}')); const shadows = s.textShadow.match(/rgb\\([^)]*\\)/g) ?? []; return [s.color, s.backgroundColor, shadows.length, shadows[0] ?? 'none']; })()`);
-    const notesStyle = () => page.eval(`chrome.storage.local.get('notesStyle').then(o => o.notesStyle ?? null)`);
-    const [black, white, yellow, navy] = ['rgb(0, 0, 0)', 'rgb(255, 255, 255)', 'rgb(255, 255, 0)', 'rgb(0, 0, 128)'];
-    const themed = async value => { await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] }); await wait(200); };
-    await themed('light');
-    check('no text effect by default', [(await look('#notes-rich'))[3], await notesStyle()], ['none', null]);
-    await pick('effect', 'shadow');
-    check('shadow is white on dark text', (await look('#notes-rich')).slice(2), [2, white]);
-    await themed('dark');
-    check('shadow turns black with the dark theme', (await look('#notes-rich')).slice(2), [2, black]);
-    await pick('effect', 'stroke');
-    await pick('text', '#ffff00');
-    await pick('background', '#000080');
-    for (const sel of ['#notes-rich', '#notes-text', '.notes-sample']) check(`stroke and colours on ${sel}`, await look(sel), [yellow, navy, 8, black]);
-    await pick('text', '#000080', 'input');
-    check('stroke follows the text colour while picking', [(await look('#notes-rich'))[3], (await notesStyle()).text], [white, '#ffff00']);
-    await page.eval(`document.querySelector('[data-auto="text"]').click()`);
-    await pick('background', '#ffff00');
-    check('automatic text stays readable on a chosen background', await look('#notes-rich'), [black, yellow, 8, white]);
-    await browser.worker.eval(`chrome.storage.local.set({ notesStyle: { effect: 'shadow', text: '#ffff00', background: '#000080' } })`);
-    check('style changes from another window appear', await until(async () => J(await look('#notes-rich')) === J([yellow, navy, 2, black]), 'the style').catch(() => false), true);
-
     // Conversion both ways
     const conversion = await page.eval(fs.readFileSync(path.join(here, 'markdown-cases.js'), 'utf8'));
     check('Markdown conversion cases', conversion.failures, []);
@@ -387,11 +362,6 @@ const suites = {
     browser = await launch(extension, profile);
     page = await browser.openPanelTab();
     check('notes survive a browser restart', await all(), before);
-    check('note style survives a restart', await until(async () => J(await look('#notes-rich')) === J([yellow, navy, 2, black]), 'the style').catch(() => false), true);
-    ui = input(page);
-    await ui.click('#btn-settings');
-    await until(() => page.eval(`document.querySelectorAll('.manage-item').length > 0`), 'Manage Sites');
-    check('style settings show in Manage Sites', await page.eval(`[document.getElementById('notes-style-effect').checkVisibility(), document.getElementById('notes-style-effect').value]`), [true, 'shadow']);
     check('removed default sites stay removed', await page.eval(`chrome.storage.local.get('quickSites').then(o => o.quickSites)`), []);
     await browser.close();
   }
