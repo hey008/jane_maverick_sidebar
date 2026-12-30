@@ -5,7 +5,9 @@
 // Each note has its own storage key, so panels in different windows can edit
 // different notes without overwriting each other:
 //
-//   note_<id> = { id, text, updatedAt, writer }
+//   note_<id> = { id, text, format, updatedAt, writer }
+//
+// format is 'text' or 'markdown'; notes saved before it existed count as 'text'.
 //
 (() => {
   const NOTE_PREFIX   = 'note_';
@@ -16,6 +18,9 @@
   const panel       = document.getElementById('notes-panel');
   const select      = document.getElementById('notes-select');
   const textarea    = document.getElementById('notes-text');
+  const preview     = document.getElementById('notes-preview');
+  const formatSel   = document.getElementById('notes-format');
+  const btnPreview  = document.getElementById('btn-note-preview');
   const status      = document.getElementById('notes-status');
   const btnNew      = document.getElementById('btn-note-new');
   const btnDownload = document.getElementById('btn-note-download');
@@ -25,14 +30,19 @@
   const notes = new Map(); // id → note
   const dirty = new Set(); // ids with unsaved text
   let currentId    = null;
+  let previewing   = false; // only applies to Markdown notes
   let saveTimer    = null;
   let confirmTimer = null;
 
   // ── Helpers ──────────────────────────────────────────
   function noteTitle(note) {
     const line = note.text.split('\n').find(l => l.trim());
-    return line ? line.trim().slice(0, 60) : 'Untitled note';
+    if (!line) return 'Untitled note';
+    const title = isMarkdown(note) ? line.trim().replace(/^#{1,6}\s+/, '') : line.trim();
+    return title.slice(0, 60);
   }
+
+  function isMarkdown(note) { return note.format === 'markdown'; }
 
   function sortedNotes() {
     return [...notes.values()].sort((a, b) => b.updatedAt - a.updatedAt);
@@ -43,17 +53,44 @@
     select.value = currentId;
   }
 
+  // Show the editor or the preview, matching the current note's format
+  function renderView() {
+    const note = notes.get(currentId);
+    const markdown = isMarkdown(note);
+    const showPreview = markdown && previewing;
+    formatSel.value = markdown ? 'markdown' : 'text';
+    textarea.placeholder = markdown ? 'Write in Markdown…' : 'Write a note…';
+    btnPreview.hidden = !markdown;
+    btnPreview.textContent = showPreview ? 'Edit' : 'Preview';
+    textarea.hidden = showPreview;
+    preview.hidden = !showPreview;
+    if (!showPreview) { preview.replaceChildren(); return; }
+    if (note.text.trim()) {
+      preview.replaceChildren(renderMarkdown(note.text));
+    } else {
+      const empty = document.createElement('p');
+      empty.className = 'notes-preview-empty';
+      empty.textContent = 'Nothing to preview yet';
+      preview.replaceChildren(empty);
+    }
+  }
+
+  function focusView() { (textarea.hidden ? preview : textarea).focus(); }
+
   function showNote(id) {
     resetDeleteConfirm();
     currentId = id;
     textarea.value = notes.get(id).text;
     status.textContent = '';
+    preview.scrollTop = 0;
+    renderView();
     renderSelect();
   }
 
-  // A new note only reaches storage once something is typed into it
+  // A new note only reaches storage once something is typed into it.
+  // It starts in the same format as the note that was open.
   function createNote() {
-    const note = { id: crypto.randomUUID(), text: '', updatedAt: Date.now() };
+    const note = { id: crypto.randomUUID(), text: '', format: notes.get(currentId)?.format ?? 'text', updatedAt: Date.now() };
     notes.set(note.id, note);
     showNote(note.id);
   }
@@ -72,7 +109,7 @@
     dirty.clear();
     try {
       await chrome.storage.local.set(Object.fromEntries(
-        ids.map(id => [NOTE_PREFIX + id, { ...notes.get(id), writer: PANEL_ID }])
+        ids.map(id => [NOTE_PREFIX + id, Object.assign(notes.get(id), { writer: PANEL_ID })])
       ));
       if (dirty.size === 0) status.textContent = 'Saved';
     } catch (err) {
@@ -104,19 +141,38 @@
 
   btnNew.addEventListener('click', () => {
     save();
+    previewing = false;
     const blank = sortedNotes().find(n => !n.text);
     if (blank) showNote(blank.id);
     else createNote();
     textarea.focus();
   });
 
+  formatSel.addEventListener('change', () => {
+    const note = notes.get(currentId);
+    note.format = formatSel.value;
+    previewing = false;
+    renderView();
+    renderSelect();
+    if (note.text || note.writer) { // blank unsaved notes stay out of storage
+      dirty.add(currentId);
+      save();
+    }
+  });
+
+  btnPreview.addEventListener('click', () => {
+    previewing = !previewing;
+    renderView();
+    focusView();
+  });
+
   btnDownload.addEventListener('click', () => {
     const note = notes.get(currentId);
     const name = noteTitle(note).replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').replace(/^\.+/, '');
-    const url  = URL.createObjectURL(new Blob([note.text], { type: 'text/plain' }));
+    const url  = URL.createObjectURL(new Blob([note.text], { type: isMarkdown(note) ? 'text/markdown' : 'text/plain' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${name || 'note'}.txt`;
+    link.download = `${name || 'note'}.${isMarkdown(note) ? 'md' : 'txt'}`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   });
@@ -173,6 +229,7 @@
     const current = notes.get(currentId);
     if (!current) { showLatestNote(); return; }
     if (textarea.value !== current.text) textarea.value = current.text;
+    renderView();
     renderSelect();
   });
 
@@ -181,7 +238,7 @@
     closeManagePanel();
     panel.hidden = false;
     btnNotes.classList.add('active');
-    textarea.focus();
+    focusView();
   }
 
   function closeNotes() {

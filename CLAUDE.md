@@ -26,9 +26,11 @@ A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websi
 - `quickSites`: ordered array mixing sites `{ url, hostname, title, favicon }` and `{ type: 'separator' }`. Array indices identify items for removal, editing and drag-and-drop, so don't filter out separators before computing an index.
 - `showNotesInBar`: whether the notes button appears in the bar. The default site is always shown.
 - `tabUrl_<tabId>`: last sidebar URL for a tab; the worker removes it when the tab closes.
-- `note_<id>`: one note, `{ id, text, updatedAt, writer }`. `writer` identifies the panel that saved it, so a panel can ignore `storage.onChanged` events from its own writes.
+- `note_<id>`: one note, `{ id, text, format, updatedAt, writer }`. `format` is `'text'` or `'markdown'`; older notes lack it and count as text. `writer` identifies the panel that saved it, so a panel can ignore `storage.onChanged` events from its own writes.
 
 ### Notes editor
+
+`sidepanel/markdown.js` provides `renderMarkdown(text)` for previews. It builds DOM nodes and must never use `innerHTML` with note text, since previews run in the privileged extension page.
 
 `sidepanel/notes.js` is a classic script loaded after `sidepanel.js` and uses its globals (`btnNotes`, toolbar elements, `sitesList`, `closeManagePanel`). The notes panel sits inside `#frame-shell`, so it covers the iframes but not the sites bar; Manage Sites covers both. Opening one closes the other, and clicking a site icon or using the navigation controls closes notes. `renderSitesBar()` re-attaches the existing `#btn-notes` element instead of rebuilding it, which keeps its listeners.
 

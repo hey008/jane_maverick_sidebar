@@ -61,11 +61,13 @@ Click the **⚙ gear icon** in the toolbar to open the Manage Sites panel:
 | **Reset to default sites** | Restores the curated 14-site preset (WhatsApp · Messenger / YouTube · YouTube Music / Facebook · Instagram · TikTok · X · LinkedIn / Reddit · Blognone) |
 
 ### Notes
-Click the **notes icon** below We Love Phuket in the pinned bar to open a plain-text editor in place of the website; click it again to close it. The pinned icons stay visible, and clicking one returns to that site. Audio and video keep playing behind the editor.
+Click the **notes icon** below We Love Phuket in the pinned bar to open a text editor in place of the website; click it again to close it. The pinned icons stay visible, and clicking one returns to that site. Audio and video keep playing behind the editor.
 
 - Notes save automatically as you type and are stored locally in the extension; removing the extension deletes them
 - Switch between notes with the dropdown; the first line of a note is its title
-- Create, download as `.txt`, or delete a note (click delete twice to confirm)
+- Set each note to **Plain text** or **Markdown** with the selector at the bottom; Markdown notes have a **Preview** button
+- Markdown supports headings, bold, italic, strikethrough, code, links, lists, task lists, quotes, tables and rules. HTML is shown as text, and images appear as links
+- Create, download (`.txt` or `.md`), or delete a note (click delete twice to confirm)
 
 ### Site Separators
 Thin visual dividers group related icons in the pinned bar. Add, remove, or drag them freely in Manage Sites.
@@ -103,7 +105,8 @@ sidebar/
 │   ├── sidepanel.html          # Sidebar UI markup
 │   ├── sidepanel.css           # Styles (light + dark mode via prefers-color-scheme)
 │   ├── sidepanel.js            # Navigation, frame pool, embedding rules, quick-sites, manage panel logic
-│   └── notes.js                # Plain-text notes editor
+│   ├── markdown.js             # Markdown renderer for note previews
+│   └── notes.js                # Notes editor (plain text and Markdown)
 ├── icons/
 │   ├── icon16.png
 │   ├── icon32.png
@@ -121,7 +124,7 @@ sidebar/
 ### v1.3.0 — 2026-12-29
 
 - **Security fix** — header rules now apply only to the side panel; earlier versions removed `X-Frame-Options` and `Content-Security-Policy` from every page in the browser
-- **Notes** — plain-text notes editor, opened from the pinned bar, with autosave and `.txt` download
+- **Notes** — plain-text and Markdown notes, opened from the pinned bar, with autosave, Markdown preview and `.txt`/`.md` download
 - **Hover labels** — hovering an icon in the pinned bar shows its title
 - **Rename sites** — the pencil button in Manage Sites now edits the title as well as the URL
 - **We Love Phuket** is always shown in the pinned bar; its visibility toggle was removed
