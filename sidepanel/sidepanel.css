@@ -900,3 +900,53 @@ body {
 
 #btn-note-delete.confirming,
 #btn-note-delete.confirming:hover { background: var(--danger); color: #fff; }
+
+/* ── Note colours and text effect ─────────────────────── */
+.notes-style-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 3px 14px;
+}
+.notes-style-row label { flex: 1; }
+.notes-style-row input {
+  width: 34px;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  cursor: pointer;
+}
+.notes-style-row input:focus-visible { outline: 2px solid var(--accent); }
+.notes-sample {
+  margin: 6px 14px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.notes-rich,
+.notes-sample { background: var(--bg); color: var(--text); }
+
+/* Shades that suit whatever colours were chosen */
+.notes-custom {
+  --text-muted: color-mix(in srgb, var(--text) 75%, var(--bg));
+  --surface:    color-mix(in srgb, var(--text) 10%, var(--bg));
+  --border:     color-mix(in srgb, var(--text) 30%, var(--bg));
+  --accent:     var(--text);
+  caret-color:  var(--text);
+}
+
+[data-effect="shadow"] { text-shadow: 1px 1px 2px var(--note-effect), 0 0 3px var(--note-effect); }
+/* Eight shadows rather than -webkit-text-stroke, which is drawn over the letters and thins them */
+[data-effect="stroke"] {
+  text-shadow:
+    -1px -1px 0 var(--note-effect), 0 -1px 0 var(--note-effect), 1px -1px 0 var(--note-effect),
+    -1px  0   0 var(--note-effect),                              1px  0   0 var(--note-effect),
+    -1px  1px 0 var(--note-effect), 0  1px 0 var(--note-effect), 1px  1px 0 var(--note-effect);
+}
+.notes-rich li[data-task]::before { text-shadow: none; }

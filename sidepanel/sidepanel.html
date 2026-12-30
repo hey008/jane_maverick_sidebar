@@ -122,7 +122,31 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
-      <div class="manage-list" id="manage-list"></div>
+      <div class="manage-list" id="manage-list">
+        <!-- renderManagePanel() keeps this element and places it after the built-in sites -->
+        <section id="notes-style" class="notes-style" aria-labelledby="notes-style-label">
+          <div class="manage-section-header"><span class="manage-section-label" id="notes-style-label">Notes style</span></div>
+          <div class="notes-style-row">
+            <label for="notes-style-effect">Text effect</label>
+            <select id="notes-style-effect" class="notes-format">
+              <option value="none">None</option>
+              <option value="shadow">Shadow</option>
+              <option value="stroke">Stroke</option>
+            </select>
+          </div>
+          <div class="notes-style-row">
+            <label for="notes-style-text">Text colour</label>
+            <button type="button" class="notes-btn" data-auto="text" aria-label="Automatic text colour">Auto</button>
+            <input type="color" id="notes-style-text">
+          </div>
+          <div class="notes-style-row">
+            <label for="notes-style-background">Background</label>
+            <button type="button" class="notes-btn" data-auto="background" aria-label="Automatic background">Auto</button>
+            <input type="color" id="notes-style-background">
+          </div>
+          <div class="notes-sample">Sample note text</div>
+        </section>
+      </div>
       <div class="manage-footer">
         <button id="btn-add-separator" class="manage-add-sep-btn">+ Add Separator</button>
         <button id="btn-reset-sites" class="manage-reset-btn">Reset to default sites</button>
@@ -146,5 +170,6 @@
   <script src="markdown.js"></script>
   <script src="richtext.js"></script>
   <script src="notes.js"></script>
+  <script src="notes-style.js"></script>
 </body>
 </html>

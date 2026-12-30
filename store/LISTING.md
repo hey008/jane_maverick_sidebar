@@ -79,7 +79,7 @@ To remake the screenshots, run `node store/screenshots.mjs <unzipped store packa
 
 **storage**
 
-> Saves the user's pinned sites, notes, display setting and the last address opened in the sidebar for each tab. This is stored locally with chrome.storage.local and is not sent to the developer.
+> Saves the user's pinned sites, notes, display settings and the last address opened in the sidebar for each tab. This is stored locally with chrome.storage.local and is not sent to the developer.
 
 **contextMenus**
 

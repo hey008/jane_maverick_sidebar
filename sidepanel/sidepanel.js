@@ -14,6 +14,7 @@ const sitesList       = document.getElementById('sites-list');
 const sitesEmpty      = document.getElementById('sites-empty');
 const managePanel     = document.getElementById('manage-panel');
 const manageList      = document.getElementById('manage-list');
+const notesStyle      = document.getElementById('notes-style');
 const btnManageClose  = document.getElementById('btn-manage-close');
 const btnResetSites   = document.getElementById('btn-reset-sites');
 const btnAddSeparator = document.getElementById('btn-add-separator');
@@ -504,6 +505,7 @@ async function renderManagePanel() {
 
   DEFAULT_SITES.forEach(site => manageList.appendChild(buildManageRow(site, -1)));
   manageList.appendChild(buildManageNotesRow());
+  manageList.appendChild(notesStyle); // reused, so it keeps its listeners
 
   // Visual divider (not interactive)
   const divider = document.createElement('div');

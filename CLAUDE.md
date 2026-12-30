@@ -24,7 +24,7 @@ A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websi
 
 `background.js` (service worker) and `sidepanel/sidepanel.js` (all UI logic except notes) never message each other. They communicate only through `chrome.storage.local`: the worker's "Add to Sidebar" context menu writes `quickSites`, and the panel re-renders from `storage.onChanged`.
 
-Panel scripts are classic scripts sharing one global scope, so their order in `sidepanel.html` matters: `config.js`, `default-sites.js`, `sidepanel.js`, `markdown.js`, `richtext.js`, `notes.js`. `background.js` also loads `default-sites.js`, so that file can't use the DOM.
+Panel scripts are classic scripts sharing one global scope, so their order in `sidepanel.html` matters: `config.js`, `default-sites.js`, `sidepanel.js`, `markdown.js`, `richtext.js`, `notes.js`, `notes-style.js`. `background.js` also loads `default-sites.js`, so that file can't use the DOM.
 
 `scripts/release.sh` packages only `manifest.json`, `background.js`, `sidepanel/` and `icons/`. Add any new top-level runtime file to its `git archive` line.
 
@@ -32,6 +32,7 @@ Panel scripts are classic scripts sharing one global scope, so their order in `s
 
 - `quickSites`: ordered array mixing sites `{ url, hostname, title, favicon }` and `{ type: 'separator' }`. Array indices identify items for removal, editing and drag-and-drop, so don't filter out separators before computing an index. `background.js` fills it with `PRESET_SITES` (`sidepanel/default-sites.js`) on first install only, never on update.
 - `showNotesInBar`: whether the notes button appears in the bar. The default site is always shown.
+- `notesStyle`: `{ effect, text, background }` for notes; a null colour follows the theme. `notes-style.js` applies it by overriding the theme variables (`--text`, `--bg`) on the note editors, so style note content with those variables, not fixed colours. Its settings element is static HTML that `renderManagePanel()` re-attaches.
 - `tabUrl_<tabId>`: last sidebar URL for a tab; the worker removes it when the tab closes.
 - `note_<id>`: one note, `{ id, text, format, updatedAt, writer }`. `format` is `'text'` or `'markdown'`; older notes lack it and count as text. `writer` identifies the panel that saved it, so a panel can ignore `storage.onChanged` events from its own writes.
 

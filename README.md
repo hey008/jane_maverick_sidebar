@@ -55,6 +55,7 @@ Click the **⚙ gear icon** in the toolbar to open the Manage Sites panel:
 |---|---|
 | **Default Sites** section | Always shown; cannot be reordered or removed |
 | Eye icon on the Notes row | Shows or hides Notes in the pinned bar (preference persists) |
+| **Notes style** | Text effect (None, Shadow, Stroke), text colour and background for notes. The effect is black or white, whichever is opposite to the text. **Auto** follows the light/dark theme |
 | Lock icon on default site row | Indicates the site cannot be removed |
 | User-added sites | Edit title and URL (pencil), remove (trash), or drag to reorder via the ⠿ handle |
 | **+ Add Separator** | Inserts a draggable separator between groups |
@@ -110,7 +111,8 @@ sidebar/
 │   ├── sidepanel.js            # Navigation, frame pool, embedding rules, quick-sites, manage panel logic
 │   ├── markdown.js             # Converts Markdown to DOM and back
 │   ├── richtext.js             # Rich text editor used by notes
-│   └── notes.js                # Notes panel: storage, switching, plain text
+│   ├── notes.js                # Notes panel: storage, switching, plain text
+│   └── notes-style.js          # Note colours and text effect
 ├── icons/
 │   ├── icon16.png
 │   ├── icon32.png
@@ -126,6 +128,10 @@ sidebar/
 ---
 
 ## Changelog
+
+### v1.4.0 — 2026-12-30
+
+- **Notes style** in Manage Sites: text effect (None, Shadow or Stroke), text colour and background
 
 ### v1.3.4 — 2026-12-30
 
