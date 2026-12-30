@@ -11,10 +11,9 @@ A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websi
 - **Test**: `node tests/run.mjs [extension-dir]` drives the real extension in Chromium (about 15 seconds). It finds Playwright's Chromium or uses `CHROME_BIN`; Google Chrome itself won't work because it ignores `--load-extension`. Tests run offline on purpose: the default site carries ads that automated runs must not load.
 - **Release**: `scripts/release.sh` (`--dry-run` pushes nothing). See `RELEASE.md`. It pushes `main` and `release`, so run it only when asked.
 - **Store images**: `node store/screenshots.mjs <unzipped store package>`. When permissions, stored data or outside requests change, update `store/LISTING.md` and `store/privacy-section.html` to match; stores check them against the code.
-
 - **Run**: open `chrome://extensions` (or `edge://extensions`), enable Developer mode, click **Load unpacked** and select the repo root.
 - **Apply changes**: click ↻ on the extension card, then reopen the side panel.
-- **Syntax check**: `node --check sidepanel/sidepanel.js` (or `background.js`).
+- **Syntax check**: `node --check <file>`.
 - **Regenerate icons**: `python3 generate_icons.py` from the repo root (stdlib only; overwrites `icons/*.png`).
 
 ## Auto-commit hook
@@ -24,6 +23,10 @@ A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websi
 ## Architecture
 
 `background.js` (service worker) and `sidepanel/sidepanel.js` (all UI logic except notes) never message each other. They communicate only through `chrome.storage.local`: the worker's "Add to Sidebar" context menu writes `quickSites`, and the panel re-renders from `storage.onChanged`.
+
+Panel scripts are classic scripts sharing one global scope, so their order in `sidepanel.html` matters: `config.js`, `default-sites.js`, `sidepanel.js`, `markdown.js`, `richtext.js`, `notes.js`. `background.js` also loads `default-sites.js`, so that file can't use the DOM.
+
+`scripts/release.sh` packages only `manifest.json`, `background.js`, `sidepanel/` and `icons/`. Add any new top-level runtime file to its `git archive` line.
 
 ### Storage keys
 
@@ -53,6 +56,8 @@ Rich text notes are stored as Markdown (`format: 'markdown'`) and converted on l
 
 ### Header rewriting
 
+Permissions are deliberately minimal: `declarativeNetRequestWithHostAccess` plus `<all_urls>` covers these rules and reading tab URLs, so don't add `tabs` or `declarativeNetRequest` back.
+
 `applyEmbeddingRules()` in `sidepanel.js` registers `declarativeNetRequest` session rules before the first iframe loads. They remove `X-Frame-Options`/`Content-Security-Policy` and override `Sec-Fetch-*`.
 
 - `tabIds: [TAB_ID_NONE]` limits them to requests outside browser tabs. Keep it: without it, every website the user visits loses these protections. Only session rules support `tabIds`.
@@ -62,6 +67,8 @@ Rich text notes are stored as Markdown (`format: 'markdown'`) and converted on l
 ### Home page: development and store versions
 
 `HOME_URL` comes from `sidepanel/config.js`. `scripts/release.sh` overwrites that file in the store package with the ad-free page (`STORE_HOME`), because AdSense isn't allowed inside a published extension. Use `HOME_URL` rather than writing the address in code, and don't add other development/store differences without updating the tests (`EXPECTED_HOME`).
+
+The ad-free page lives in the website's own project, not here. It must have no AdSense code or affiliate links, and needs `<base target="_blank">` so its links leave the sidebar. The release script checks for AdSense code (stops) and the base tag (warns), but not for affiliate links.
 
 ### Duplicated values to keep in sync
 
