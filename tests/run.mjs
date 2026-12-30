@@ -185,7 +185,7 @@ const suites = {
 
     // Per-tab URL is cleaned up with its tab
     const extra = await browser.open(`${A}/extra`);
-    const tabId = await browser.worker.eval(`chrome.tabs.query({}).then(t => t.find(x => x.url.endsWith('/extra')).id)`);
+    const tabId = await browser.worker.eval(`chrome.tabs.query({}).then(t => t.find(x => x.url?.endsWith('/extra')).id)`);
     await browser.worker.eval(`chrome.storage.local.set({ tabUrl_${tabId}: 'x' })`);
     await extra.close();
     check('closing a tab clears its saved URL', await until(() => browser.worker.eval(`chrome.storage.local.get('tabUrl_${tabId}').then(o => !Object.keys(o).length)`), 'clean-up').catch(() => false), true);

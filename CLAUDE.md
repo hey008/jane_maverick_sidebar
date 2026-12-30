@@ -10,6 +10,7 @@ A Manifest V3 Chrome/Edge (114+) side panel extension that loads arbitrary websi
 
 - **Test**: `node tests/run.mjs [extension-dir]` drives the real extension in Chromium (about 15 seconds). It finds Playwright's Chromium or uses `CHROME_BIN`; Google Chrome itself won't work because it ignores `--load-extension`. Tests run offline on purpose: the default site carries ads that automated runs must not load.
 - **Release**: `scripts/release.sh` (`--dry-run` pushes nothing). See `RELEASE.md`. It pushes `main` and `release`, so run it only when asked.
+- **Store images**: `node store/screenshots.mjs <unzipped store package>`. When permissions, stored data or outside requests change, update `store/LISTING.md` and `store/privacy-section.html` to match; stores check them against the code.
 
 - **Run**: open `chrome://extensions` (or `edge://extensions`), enable Developer mode, click **Load unpacked** and select the repo root.
 - **Apply changes**: click ↻ on the extension card, then reopen the side panel.

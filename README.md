@@ -90,8 +90,7 @@ Favicons are fetched via Google's `faviconV2` API (which pulls directly from eac
 |---|---|
 | `sidePanel` | Open and control the browser side panel |
 | `storage` | Persist last URL per tab, the quick-sites list, and notes |
-| `tabs` | Read active tab ID for per-tab URL state; open links in new tabs |
-| `declarativeNetRequest` + `declarativeNetRequestWithHostAccess` | Remove `X-Frame-Options` / `CSP` response headers; override `Sec-Fetch-*` request headers (side panel only) |
+| `declarativeNetRequestWithHostAccess` | Remove `X-Frame-Options` / `CSP` response headers; override `Sec-Fetch-*` request headers (side panel only) |
 | `contextMenus` | Add the "Add to Sidebar" right-click menu item |
 | `host_permissions: <all_urls>` | Load any website inside the sidebar iframe |
 
@@ -117,6 +116,7 @@ sidebar/
 │   ├── icon48.png
 │   └── icon128.png
 ├── generate_icons.py           # Helper script to regenerate PNG icons
+├── store/                      # Store listing text, privacy text and images
 ├── tests/                      # End-to-end tests (node tests/run.mjs)
 ├── scripts/release.sh          # Tests, packages and releases (see RELEASE.md)
 └── .claude/
@@ -126,6 +126,10 @@ sidebar/
 ---
 
 ## Changelog
+
+### v1.3.2 — 2026-12-30
+
+- **Fewer permissions** — removed `tabs` and `declarativeNetRequest`, which the extension didn't need
 
 ### v1.3.1 — 2026-12-30
 

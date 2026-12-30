@@ -52,7 +52,7 @@ Upload the zip and submit it for review:
 - Chrome: <https://chrome.google.com/webstore/devconsole>
 - Edge: <https://partner.microsoft.com/dashboard/microsoftedge>
 
-Both stores need a privacy policy link, because the extension can access every site.
+The description, permission reasons, privacy answers and images are in `store/LISTING.md`.
 
 ## If a release is bad
 

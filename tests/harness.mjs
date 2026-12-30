@@ -56,13 +56,13 @@ export async function startServer() {
   return { port: server.address().port, hits, close: () => server.close() };
 }
 
-export async function launch(extension, profile = fs.mkdtempSync(path.join(os.tmpdir(), 'sidebar-test-'))) {
+export async function launch(extension, profile = fs.mkdtempSync(path.join(os.tmpdir(), 'sidebar-test-')), onlineHosts = []) {
   fs.rmSync(path.join(profile, 'DevToolsActivePort'), { force: true });
   const proc = spawn(findBrowser(), [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run',
     `--disable-extensions-except=${extension}`, `--load-extension=${extension}`,
     // Offline: tests must never load the live site, which carries ads
-    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1',
+    `--host-resolver-rules=${['MAP * ~NOTFOUND', ...['localhost', '127.0.0.1', ...onlineHosts].map(h => `EXCLUDE ${h}`)].join(', ')}`,
     'about:blank'
   ], { stdio: 'ignore' });
   const exited = new Promise(r => proc.on('exit', r));
