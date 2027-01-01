@@ -8,6 +8,10 @@ A Chrome / Edge extension that adds a persistent sidebar panel for browsing any 
 
 > Requires Chrome 114+ or Microsoft Edge 114+.
 
+**[Get it from the Chrome Web Store](https://chromewebstore.google.com/detail/laibolgkcalemanoejladdmcmignoncf)**. Updates install automatically.
+
+### From source
+
 1. Clone or download this repository.
 2. Open Chrome → `chrome://extensions`  
    *or* Edge → `edge://extensions`
